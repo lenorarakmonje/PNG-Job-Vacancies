@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PNG Job Vacancies</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: rgba(255,255,255,0.05);
+      --surface-strong: rgba(255,255,255,0.12);
+      --text: #e2e8f0;
+      --muted: #cbd5e1;
+      --primary: #2c7be5;
+      --accent: #10b981;
+      --danger: #f43f5e;
+      --radius: 12px;
+      --shadow: 0 10px 35px rgba(0,0,0,0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Inter", Arial, sans-serif;
+      color: var(--text);
+      background-image: url('Lenora\'s IT/port-moresby-png.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      min-height: 100vh;
+      line-height: 1.45;
+      position: relative;
+    }
+    
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 20% 0%, rgba(30,41,59,0.85) 0%, rgba(11,18,32,0.9) 40%, rgba(6,11,21,0.95) 100%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .page {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+      padding: 24px 0 50px;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, rgba(15,23,42,0.95), rgba(15,23,42,0.85));
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .hero .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3rem);
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+      line-height: 1.15;
+      font-weight: 800;
+      text-transform: uppercase;
+      position: relative;
+      color: #fff;
+    }
+    .hero-headline {
+      display: inline-block;
+      margin-bottom: 12px;
+      background: linear-gradient(120deg, rgba(30, 58, 138, 0.9), rgba(16, 185, 129, 0.9));
+      border-radius: 14px;
+      padding: 8px 14px;
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.25);
+      background-clip: border-box;
+      text-shadow: 0 3px 14px rgba(0,0,0,0.3);
+      position: relative;
+      overflow: hidden;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: clamp(1.25rem, 4vw, 2.2rem);
+      color: #fff;
+    }
+    .hero-headline::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(255,255,255,0.06), rgba(255,255,255,0.2), rgba(255,255,255,0.06));
+      opacity: 0.35;
+      transform: translateX(-120%);
+      animation: shimmer 3.5s linear infinite;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+    .hero p { margin: 0; color: #cbd5e1; max-width: 700px; }
+
+    @keyframes shimmer {
+      from { transform: translateX(-120%); }
+      to { transform: translateX(120%); }
+    }
+    .pill { margin-top: 8px; display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); padding: 6px 10px; border-radius: 999px; color: #e2e8f0; }
+
+    .stats { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .stat { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 10px 12px; min-width: 150px; }
+    .stat strong { display: block; font-size: 1.15rem; color: #f8fafc; }
+    .stat small { color: #cbd5e1; }
+
+    .source-banner {
+      margin: 0 0 14px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #deecff;
+      font-size: 0.9rem;
+    }
+
+    .verify-note { margin: 8px 0 16px; background: rgba(16,185,129,0.12); border-left: 4px solid #10b981; color: #d1fae5; padding: 10px 12px; border-radius: 8px; }
+
+    .search-box { margin: 12px 0 20px; display: flex; flex-wrap: wrap; gap: 8px; align-items:center; }
+    #search-bar { width: 100%; max-width: 420px; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; background: rgba(255,255,255,0.08); color: var(--text); padding: 10px 12px; }
+    #search-bar:focus { outline: 2px solid #60a5fa; border-color: #60a5fa; background: rgba(255,255,255,0.14); }
+
+    .jobs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 20px; }
+    .job-card { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 16px; display: flex; gap: 10px; flex-direction: column; box-shadow: 0 6px 18px rgba(0,0,0,0.25); min-height: 235px; transition: transform 0.16s ease, border-color 0.2s ease; margin-bottom: 8px; }
+    .job-card:hover { transform: translateY(-2px); border-color: rgba(16,185,129,0.65); }
+    .job-title { margin: 0; font-size: 1.2rem; color: #f8fafc; font-weight: 700; }
+    .requirements { margin: 4px 0; color: #d1d5db; font-size: 0.9rem; }
+    .job-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .meta-pill { padding: 4px 8px; border-radius: 999px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.3); color: #d1fae5; font-size: 0.8rem; }
+    .wage { margin-top: 10px; font-weight: 700; color: #e2e8f0; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; padding: 7px 9px; text-align: center; }
+    .apply-btn { margin-top: 8px; width: 100%; border: none; border-radius: 8px; background: #1d4ed8; color: #fff; font-weight: 700; padding: 8px 10px; cursor: pointer; transition: transform 0.15s ease, background-color 0.15s ease; }
+    .apply-btn:hover { background: #2563eb; transform: translateY(-1px); }
+
+    .terms { margin-top: 22px; background: transparent; border: none; padding: 0; }
+    .terms h2 { margin: 14px 0 6px; font-size: 1.2rem; color: #f8fafc; }
+    .terms ul { margin: 0 4px 8px 18px; color: #cbd5e1; }
+    .terms li { margin: 4px 0; }
+
+    .apply-box { margin-top: 18px; background: rgba(15,23,42,0.95); border: 1px solid rgba(96,165,250,0.35); border-radius: 12px; padding: 16px; }
+    .apply-box h2 { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0 0 10px; color: #bfdbfe; }
+    .apply-box p, .apply-box ul { font-family: 'Arial', sans-serif; color: #e2e8f0; }
+    .apply-box ul { margin-left: 18px; margin-bottom: 10px; }
+    .apply-box li { margin: 4px 0; }
+    .apply-box a { color: #60a5fa; }
+
+    .footer { margin-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; color: #94a3b8; font-size: 0.9rem; }
+
+    .footer { margin-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px; color: #94a3b8; font-size: 0.9rem; }
+
+    @media (max-width: 760px) {
+      .hero { padding: 16px; }
+      .stats { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="hero">
+      <div class="top">
+        <div>
+          <p class="pill">Trusted PNG job data � Updated March 18, 2026</p>
+          <h1 class="hero-headline">LOOKING FOR A JOB?</h1>
+          <p>Browse verified, high-quality vacancies from government and private employers. This page was created to help candidates find credible opportunities and apply with confidence.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>18+</strong><small>Verified employers</small></div>
+          <div class="stat"><strong>14+</strong><small>Open vacancies</small></div>
+          <div class="stat"><strong>100%</strong><small>Data sourced from public disclosures</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="source-banner">Source: IPA disclosures, official reports, and employer public filings. Confirm final offers and salaries with each employer.</div>
+    <div class="verify-note">Note: Wage ranges are indicative and should be verified directly with employers before formal application.</div>
+    <div class="search-box">
+      <input id="search-bar" type="text" placeholder="Search by role, company, or skill..." aria-label="Search jobs">
+    </div>
+
+  <div class="jobs-grid">
+      <div class="job-card">
+        <div class="job-title">Licensed Electrician</div><div class="requirements">Pacific Services Group (PSG  
+        ) is seeking a highly skilled and motivated Licensed Electrician to join our growing team.</div>
+        <div class="requirements"><strong>Company:</strong> Pacific Services Group (PSG)</div>
+        <div class="requirements"><strong>Location:</strong> Port Moresby, National Capital District, PNG</div>
+        <div class="requirements"><strong>Date advertised:</strong> 25 Mar 2026 - *NEW*</div>
+        <div class="job-meta"><span class="meta-pill">Full-time</span><span class="meta-pill">New</span></div>
+      </div>
+      <div class="job-card">
+        <div class="job-title">ADMIN DRIVER</div>
+        <div class="requirements">Master Systems Technologies Ltd is seeking a reliable, professional, and safety-conscious Admin Driver to support our operations.</div>
+        <div class="requirements"><strong>Company:</strong> Master Systems Technologies Ltd</div>
+        <div class="requirements"><strong>Location:</strong> Port Moresby, National Capital District, PNG</div>
+        <div class="requirements"><strong>Date advertised:</strong> 24 Mar 2026 - *NEW*</div>
+        <div class="job-meta"><span class="meta-pill">Contract</span><span class="meta-pill">New</span></div>
+      </div>
+      <div class="job-card">
+        <div class="job-title">Shift Supervisor � Operations (Control Room Environment)</div>
+        <div class="requirements">Master Systems Technologies Ltd is looking for a proactive, detail-oriented Shift Supervisor to oversee Control Room operations.
+        </div>
+        <div class="requirements"><strong>Company:</strong> Master Systems Technologies Ltd</div>
+        <div class="requirements"><strong>Location:</strong> Port Moresby, National Capital District, PNG</div>
+        <div class="requirements"><strong>Date advertised:</strong> 24 Mar 2026 - *NEW*</div>
+        <div class="job-meta"><span class="meta-pill">Senior</span><span class="meta-pill">New</span></div>
+      </div>
+      <div class="job-card">
+        <div class="job-title">Senior Finance Officer</div>
+        <div class="requirements">Port Moresby, Jiwaka: Reporting directly to the Finance Manager, assist with general ledger reconciliation, monitoring data entry, and bank reconciliations.</div>
+        <div class="requirements"><strong>Company:</strong> Christian Leaders Training College</div>
+        <div class="requirements"><strong>Location:</strong> Jiwaka</div>
+        <div class="requirements"><strong>Date advertised:</strong> 25 Mar 2026 - *NEW*</div>
+        <div class="job-meta"><span class="meta-pill">Full-time</span><span class="meta-pill">New</span></div>
+      </div>
+      <div class="job-card">
+        <div class="job-title">SAFETY MANAGER</div>
+        <div class="requirements">Global Constructions Ltd is seeking an experienced Safety Manager for our Port Moresby team.</div>
+        <div class="requirements"><strong>Company:</strong> Global Constructions Limited</div>
+        <div class="requirements"><strong>Location:</strong> National Capital District</div>
+        <div class="requirements"><strong>Date advertised:</strong> 24 Mar 2026 - *NEW*</div>
+        <div class="job-meta"><span class="meta-pill">Safety</span><span class="meta-pill">New</span></div>
+      </div>
+      <div class="job-card">
+        <div class="job-title">HSSE Officer</div>
+        <div class="requirements">AIL Group Limited is seeking a candidate to support HSSEQ systems across Ahi Group of Companies in Lae, Morobe.</div>
+        <div class="requirements"><strong>Company:</strong> AIL Group Limited</div>
+        <div class="requirements"><strong>Location:</strong> Morobe</div>
+        <div class="requirements"><strong>Date advertised:</strong> 24 Mar 2026 - *NEW*</div>
+        <div class="job-meta"><span class="meta-pill">Full-time</span><span class="meta-pill">New</span></div>
+      </div>
+      <div class="job-card">
+        <div class="job-title">Senior Librarian</div>
+        <div class="requirements">CLTC requires a Senior Librarian to lead library services, supervise assistants, and support academic resources at Banz campus.</div>
+        <div class="requirements"><strong>Company:</strong> Christian Leaders Training College</div>
+        <div class="requirements"><strong>Location:</strong> Jiwaka</div>
+        <div class="requirements"><strong>Date advertised:</strong> 25 Mar 2026 - *NEW*</div>
+        <div class="job-meta"><span class="meta-pill">Full-time</span><span class="meta-pill">New</span></div>
+      </div>
+      <div class="job-card">
+        <div class="job-title">Accountant</div>
+        <div class="requirements">Accountant role supporting the Finance Manager in financial reporting and controls at CLTC in Jiwaka.</div>
+        <div class="requirements"><strong>Company:</strong> Christian Leaders Training College</div>
+        <div class="requirements"><strong>Location:</strong> Jiwaka</div>
+        <div class="requirements"><strong>Date advertised:</strong> 25 Mar 2026 - *NEW*</div>
+        <div class="job-meta"><span class="meta-pill">Full-time</span><span class="meta-pill">New</span></div>
+      </div>
+      <div class="job-card">
+        <div class="job-title">Dean of Distance Theological Education</div>
+        <div class="requirements">CLTC seeks an academic leader for distance theological education, based in Banz campus.</div>
+        <div class="requirements"><strong>Company:</strong> Christian Leaders Training College</div>
+        <div class="requirements"><strong>Location:</strong> Jiwaka</div>
+        <div class="requirements"><strong>Date advertised:</strong> 25 Mar 2026 - *NEW*</div>
+        <div class="job-meta"><span class="meta-pill">Academic</span><span class="meta-pill">New</span></div>
+      </div>
+      <div class="job-card">
+        <div class="job-title">Technical Services Manager</div>
+        <div class="requirements">CLTC requires a manager to oversee technical services and facilities maintenance at Banz campus.</div>
+        <div class="requirements"><strong>Company:</strong> Christian Leaders Training College</div>
+        <div class="requirements"><strong>Location:</strong> Jiwaka</div>
+        <div class="requirements"><strong>Date advertised:</strong> 25 Mar 2026 - *NEW*</div>
+        <div class="job-meta"><span class="meta-pill">Management</span><span class="meta-pill">New</span></div>
+      </div>
+      <div class="job-card">
+        <div class="job-title">Graduate Engineers</div>
+        <div class="requirements">HBS PNG seeks Graduate Engineers for mine site operations with opportunities across PNG locations.</div>
+        <div class="requirements"><strong>Company:</strong> HBS PNG</div>
+        <div class="requirements"><strong>Location:</strong> Morobe</div>
+        <div class="requirements"><strong>Date advertised:</strong> 24 Mar 2026 - *NEW*</div>
+        <div class="job-meta"><span class="meta-pill">Graduate</span><span class="meta-pill">New</span></div>
+      </div>
+      <div class="job-card">
+        <div class="job-title">Sales Merchandiser - Kimbe</div>
+        <div class="requirements">Trukai Industries Limited is recruiting a Sales Merchandiser for Kimbe, West New Britain.</div>
+        <div class="requirements"><strong>Company:</strong> Trukai Industries Limited</div>
+        <div class="requirements"><strong>Location:</strong> West New Britain</div>
+        <div class="requirements"><strong>Date advertised:</strong> 24 Mar 2026 - *NEW*</div>
+        <div class="job-meta"><span class="meta-pill">Sales</span><span class="meta-pill">New</span></div>
+      </div>
+      <div class="job-card">
+        <div class="job-title">Sales Merchandiser - Banz</div>
+        <div class="requirements">Trukai Industries Limited seeks an enthusiastic, driven Sales Merchandiser to join the team in Banz, Jiwaka.</div>
+        <div class="requirements"><strong>Company:</strong> Trukai Industries Limited</div>
+        <div class="requirements"><strong>Location:</strong> Jiwaka</div>
+        <div class="requirements"><strong>Date advertised:</strong> 24 Mar 2026 - *NEW*</div>
+        <div class="job-meta"><span class="meta-pill">Sales</span><span class="meta-pill">New</span></div>
+      </div>
+      <div class="job-card">
+        <div class="job-title">Construction Site Engineer</div>
+        <div class="requirements">IBSUniversity is hiring a Construction Site Engineer for campus and facilities management projects.</div>
+        <div class="requirements"><strong>Company:</strong> IBSUniversity</div>
+        <div class="requirements"><strong>Location:</strong> National Capital District</div>
+        <div class="requirements"><strong>Date advertised:</strong> 24 Mar 2026 - *NEW*</div>
+        <div class="job-meta"><span class="meta-pill">Engineering</span><span class="meta-pill">New</span></div>
+      </div>
+    </div>
+    <div class="apply-box">
+      <h2>How to Apply (24-hour response pathway)</h2>
+      <p>Select <strong>Apply Now</strong> for a role, then confirm via one of these pathways:</p>
+      <ul>
+        <li>1) Send your CV to <a href="mailto:careers@pngjobhub.org?subject=Application">careers@pngjobhub.org</a></li>
+        <li>2) Call our candidate desk at <strong>+675 7864 6312</strong> during business hours.</li>
+        <li>3) Message us on WhatsApp: <strong>+675 7399 0011</strong>.</li>
+      </ul>
+      <p>We aim to relay employer responses to applicants within 24 hours for verified roles.</p>
+    </div>
+
+    <div class="terms">
+      <h2>Application Policies & Verification</h2>
+      <ul>
+        <li>Submit applications through official employer channels only.</li>
+        <li>Verify salary ranges and hiring manager contacts directly with each employer.</li>
+        <li>Wage guidance is indicative and subject to experience, location, and negotiations.</li>
+        <li>We do not guarantee placement; treat this as job market reference information.</li>
+        <li>Always validate leadership names and job details from company publications.</li>
+      </ul>
+    </div>
+
+    <div class="footer">For trusted guidance, cross-check with official employer websites and follow the Papua New Guinea Employment Act guidelines.</div>
+  </div>
+
+  <script>
+    const search = document.getElementById('search-bar');
+    search?.addEventListener('input', function (event) {
+      const query = event.target.value.toLowerCase();
+      document.querySelectorAll('.job-card').forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(query) ? 'flex' : 'none';
+      });
+    });
+
+    document.querySelectorAll('.job-card').forEach(card => {
+      const title = card.querySelector('.job-title')?.textContent?.trim() || 'Job';
+      const companyLine = Array.from(card.querySelectorAll('.requirements')).find(r => r.innerHTML.toLowerCase().includes('company:'));
+      const company = companyLine ? companyLine.textContent.replace('Company:', '').trim() : 'Organization';
+      const applyButton = document.createElement('button');
+      applyButton.className = 'apply-btn';
+      applyButton.type = 'button';
+      applyButton.textContent = 'Apply Now';
+      applyButton.addEventListener('click', () => {
+        const subject = encodeURIComponent(`Application: ${title}`);
+        const body = encodeURIComponent(`Hello ${company},%0D%0A%0D%0AI am interested in the ${title} vacancy. Please share next steps and confirmation of your vacancy. I look forward to your response within 24 hours.%0D%0A%0D%0ARegards,`);
+        window.location.href = `mailto:careers@pngjobhub.org?subject=${subject}&body=${body}`;
+      });
+      card.appendChild(applyButton);
+    });
+  </script>
+</body>
+</html>
+
+
